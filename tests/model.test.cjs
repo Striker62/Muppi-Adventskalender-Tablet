@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),M=require('../model.js');
+assert.equal(M.available(2026,new Date(2026,10,30)),0);
+assert.equal(M.available(2026,new Date(2026,11,1)),1);
+assert.equal(M.available(2026,new Date(2026,11,25)),24);
+assert.equal(new Set(M.order(2026,true)).size,24);
+assert.deepEqual(M.order(2026,true),M.order(2026,true));
+assert.equal(M.index([{day:1},{day:1},{day:2}]).files.size,1);
+assert.equal(M.announcement(1,'01 - Der Adventskalender.jpg'),'Erster Dezember. Der Adventskalender.');
+assert.equal(M.resume({'1':{key:'A',time:37}},{day:1,key:'A'},100),37);
+assert.equal(M.resume({'1':{key:'B',time:37}},{day:1,key:'A'},100),0);
+assert.equal(M.resume({'1':{key:'A',time:99}},{day:1,key:'A'},100),0);
+console.log('PASS: date gates, stable shuffle, duplicate handling, announcement, matching audio resume');

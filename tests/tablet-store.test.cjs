@@ -1,0 +1,11 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+const storage=new Map(),context={window:{addEventListener(){}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)}};
+vm.runInNewContext(fs.readFileSync('tablet-store.js','utf8'),context);
+const store=context.window.TabletStore;
+assert.equal(store.identify({name:'002. Leo Lausemaus - Tag 1 Der Adventskalender.mp3'}).day,1);
+assert.equal(store.identify({name:'24 - Der Weihnachtsabend.jpg'}).day,24);
+assert.equal(store.identify({name:'001. Leo Lausemaus Titelsong.mp3'}),null);
+assert.equal(store.identify({name:'25 - Ungültig.jpg'}),null);
+assert.equal(store.identify({name:'01 - Kein Bild.exe'}),null);
+assert.equal(store.identify({name:'03 - Basteln mit Papa.jpg'}).title,'Basteln mit Papa');
+(async()=>{await store.request('/api/state',{method:'POST',body:JSON.stringify({year:2026,progress:{1:{key:'private-file',time:37}}})});const state=await store.request('/api/state');assert.equal(state.progress[1].time,37);console.log('PASS: numbered media mapping, original audio filenames, song exclusion, invalid files, local state persistence');})();

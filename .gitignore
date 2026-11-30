@@ -1,0 +1,13 @@
+# Private media must never enter this public repository.
+Bilder/
+Hoerspiele/
+Daten/
+private/
+*.mp3
+*.m4a
+*.ogg
+*.wav
+*.flac
+*.zip
+node_modules/
+.DS_Store
