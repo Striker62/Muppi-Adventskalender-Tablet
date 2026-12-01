@@ -8,5 +8,6 @@
  const ordinals=['Erster','Zweiter','Dritter','Vierter','Fünfter','Sechster','Siebter','Achter','Neunter','Zehnter','Elfter','Zwölfter','Dreizehnter','Vierzehnter','Fünfzehnter','Sechzehnter','Siebzehnter','Achtzehnter','Neunzehnter','Zwanzigster','Einundzwanzigster','Zweiundzwanzigster','Dreiundzwanzigster','Vierundzwanzigster'];
  function announcement(day,title){return ordinals[day-1]+' Dezember.'+(title?' '+cleanTitle(title).replace(/[.!?]+$/,'')+'.':'');}
  function resume(progress,track,duration){const value=progress?.[String(track?.day)];return value&&value.key===track?.key&&Number.isFinite(value.time)&&value.time>0&&value.time<duration-2?value.time:0;}
- const api={available,order,index,announcement,resume,days};if(typeof module!=='undefined')module.exports=api;else window.AdventModel=api;
+ function resetDoors(state){return {...state,opened:(state.opened||[]).filter(key=>!key.startsWith(state.year+'-'))};}
+ const api={resetDoors,available,order,index,announcement,resume,days};if(typeof module!=='undefined')module.exports=api;else window.AdventModel=api;
 })();

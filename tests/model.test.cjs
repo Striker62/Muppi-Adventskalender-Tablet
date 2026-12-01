@@ -10,3 +10,5 @@ assert.equal(M.resume({'1':{key:'A',time:37}},{day:1,key:'A'},100),37);
 assert.equal(M.resume({'1':{key:'B',time:37}},{day:1,key:'A'},100),0);
 assert.equal(M.resume({'1':{key:'A',time:99}},{day:1,key:'A'},100),0);
 console.log('PASS: date gates, stable shuffle, duplicate handling, announcement, matching audio resume');
+const resetState={year:2026,opened:['2025-01','2026-01','2026-24'],progress:{1:{key:'keep',time:37}},background:'keep.jpg'};
+const closed=M.resetDoors(resetState);assert.deepEqual(closed.opened,['2025-01']);assert.deepEqual(closed.progress,resetState.progress);assert.equal(closed.background,'keep.jpg');assert.equal(resetState.opened.length,3);

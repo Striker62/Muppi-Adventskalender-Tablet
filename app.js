@@ -75,6 +75,13 @@
   cancelSpeech();$('year').value=state.year;$('test').checked=state.testMode;$('shuffle').checked=state.shuffle;$('snow-enabled').checked=state.snow;$('speech').checked=state.speech;
   $('background-choice').replaceChildren();const option=document.createElement('option');option.value='';option.textContent='Muppi-Weihnachtsmotiv';$('background-choice').append(option);for(const bg of library.backgrounds){const option=document.createElement('option');option.value=bg.url;option.textContent=bg.name;$('background-choice').append(option);}$('background-choice').value=state.background;$('settings').showModal();
  };
+ $('reset-doors').onclick=async()=>{
+  if(!state||!confirm('Alle geöffneten Türchen im Kalenderjahr '+state.year+' schließen? Bilder, Hörspiele und Hörpositionen bleiben erhalten. Bereits freigegebene Tage können erneut geöffnet werden.'))return;
+  const controls=Array.from($('settings-form').querySelectorAll('input,select,button')),disabled=controls.map(control=>control.disabled);controls.forEach(control=>control.disabled=true);
+  try{await saveChain;const next=M.resetDoors(state);await request('/api/state',{method:'POST',headers:{'Content-Type':'application/json','X-Calendar-Token':library.token},body:JSON.stringify(next)});state=next;render();$('reset-status').textContent='Alle Türchen für '+state.year+' sind wieder geschlossen.';}
+  catch(error){$('reset-status').textContent='Zurücksetzen fehlgeschlagen: '+error.message;}
+  finally{controls.forEach((control,i)=>control.disabled=disabled[i]);}
+ };
  $('settings-close').onclick=()=>{$('settings').close();};
  $('settings-form').onsubmit=async e=>{e.preventDefault();state.year=Number($('year').value);state.testMode=$('test').checked;state.shuffle=$('shuffle').checked;state.snow=$('snow-enabled').checked;state.speech=$('speech').checked;state.background=$('background-choice').value;await save();$('settings').close();render();note('Einstellungen gespeichert.');};
  async function loadLibrary(){library=await request('/api/library');const imageIndex=M.index(library.images),audioIndex=M.index(library.audio);images=imageIndex.files;tracks=audioIndex.files;let text=images.size+' Bilder und '+tracks.size+' Hörspiele zugeordnet.';if(imageIndex.duplicates.length||audioIndex.duplicates.length)text+=' Doppelte Nummern bitte prüfen: '+[...new Set([...imageIndex.duplicates,...audioIndex.duplicates])].join(', ')+'.';$('library-summary').textContent=text;note(text);}

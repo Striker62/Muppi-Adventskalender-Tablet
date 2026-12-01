@@ -1,6 +1,6 @@
 # Muppis Hör-Adventskalender
 
-Eigenständiger Adventskalender für Android-Tablets, iPad und PC. **Testversion 0.1.1.**
+Eigenständiger Adventskalender für Android-Tablets, iPad und PC. **Testversion 0.1.2.**
 
 **Öffnen:** https://striker62.github.io/Muppi-Adventskalender-Tablet/
 
@@ -76,3 +76,7 @@ Tests auf echten Android- und iPad-Geräten stehen noch aus.
 
 Das Muppi-Cover und Weihnachtsmotiv stammen aus der gemeinsam entwickelten
 Countdown-App für MuPiBox. Private Medien sind selbst bereitzustellen.
+
+## Türchen zurücksetzen
+
+In den Einstellungen **Alle Türchen zurücksetzen** wählen und bestätigen. Nur die geöffneten Türchen des gespeicherten Kalenderjahres werden geschlossen. Bilder, Hörspiele und Hörpositionen bleiben erhalten; bereits freigegebene Tage können erneut geöffnet werden.
