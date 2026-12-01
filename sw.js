@@ -1,4 +1,4 @@
-const CACHE='muppi-advent-tablet-shell-v2';
+const CACHE='muppi-advent-tablet-shell-v3';
 const FILES=['./','index.html','app.js','model.js','style.css','tablet-store.js','manifest.webmanifest','assets/weihnachten.jpg','assets/kalender.ico','assets/icon-192.png','assets/icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('muppi-advent-tablet-shell-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));

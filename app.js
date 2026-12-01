@@ -15,7 +15,9 @@
  function render(){
   $('doors').replaceChildren();$('test-badge').hidden=!state.testMode;
   for(const day of M.order(state.year,state.shuffle)){
-   const button=document.createElement('button');button.type='button';button.textContent=String(day);button.className=(day>count()?'locked':'')+(state.opened.includes(openedKey(day))?' opened':'');button.setAttribute('aria-label',day+'. Dezember'+(day>count()?', noch geschlossen':', Türchen öffnen'));
+   const button=document.createElement('button'),wasOpened=state.opened.includes(openedKey(day));button.type='button';button.textContent=String(day);button.className=(day>count()?'locked':'')+(wasOpened?' opened':'');button.setAttribute('aria-label',day+'. Dezember'+(day>count()?', noch geschlossen':wasOpened?', bereits geöffnet, Bild ansehen':', Türchen öffnen'));
+   const image=wasOpened&&day<=count()?images.get(day):null;
+   if(image){const preview=document.createElement('img');preview.alt='';preview.draggable=false;preview.hidden=true;preview.onload=()=>{preview.hidden=false;button.classList.add('has-preview');};preview.onerror=()=>{preview.hidden=true;button.classList.remove('has-preview');};button.append(preview);preview.src=image.url;}
    button.onclick=()=>{if(held){held=false;return;}void open(day);};
    button.addEventListener('pointerdown',e=>{clearTimeout(hold);held=false;if(e.button>0||e.isPrimary===false)return;press={x:e.clientX,y:e.clientY};hold=setTimeout(()=>{held=true;press=null;void say(M.announcement(day,''));},650);});
    button.addEventListener('pointermove',e=>{if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>12){clearTimeout(hold);press=null;held=true;}});

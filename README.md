@@ -1,6 +1,6 @@
 # Muppis Hör-Adventskalender
 
-Eigenständiger Adventskalender für Android-Tablets, iPad und PC. **Testversion 0.1.0.**
+Eigenständiger Adventskalender für Android-Tablets, iPad und PC. **Testversion 0.1.1.**
 
 **Öffnen:** https://striker62.github.io/Muppi-Adventskalender-Tablet/
 
@@ -34,6 +34,7 @@ Für die normale Verwendung den Testmodus wieder ausschalten.
 ## Funktionen
 
 - 24 datumsabhängige Türchen, Testmodus, Jahresauswahl und gemischte Anordnung.
+- Geöffnete Türchen zeigen ihr eigenes Bild als Vorschau; Antippen öffnet die große Ansicht.
 - Weihnachtsmotiv mit optionalem Schneefall.
 - Eigene Bilder und Hörspiele je Türchen.
 - Datum und Titel vorlesen, sobald das Bild geladen ist.
